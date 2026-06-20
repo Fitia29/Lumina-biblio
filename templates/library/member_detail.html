@@ -1,0 +1,111 @@
+{% extends 'library/base.html' %}
+{% load i18n %}
+
+{% block title %}{{ member.full_name }} - Lumina{% endblock %}
+
+{% block content %}
+<div class="flex items-center gap-3 mb-6">
+    <a href="{% url 'member_list' %}" class="text-amber-500 hover:text-amber-700 text-sm">← {% trans "Members" %}</a>
+    <span class="text-gray-300 dark:text-gray-600">/</span>
+    <h1 class="text-xl font-bold text-gray-800 dark:text-gray-100">{{ member.full_name }}</h1>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+    <!-- Member Info -->
+    <div class="lg:col-span-1">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-card p-5">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="w-14 h-14 rounded-2xl btn-primary text-white flex items-center justify-center text-2xl font-bold flex-shrink-0">
+                    {{ member.first_name|slice:":1"|upper }}
+                </div>
+                <div>
+                    <h2 class="font-bold text-gray-800 dark:text-gray-100">{{ member.full_name }}</h2>
+                    <p class="text-xs text-gray-400 dark:text-gray-500">{% trans "Member since" %} {{ member.registered_at|date:"d/m/Y" }}</p>
+                </div>
+            </div>
+            {% if suspension %}
+            <div class="badge-overdue rounded-xl p-3 mb-4 text-sm">
+                🚫 {% trans "Suspended until" %} <strong>{{ suspension.end_date }}</strong><br>
+                <span class="text-xs">{{ suspension.reason }}</span>
+            </div>
+            {% endif %}
+            <dl class="space-y-2 text-sm">
+                {% if member.email %}
+                <div><dt class="text-xs text-gray-400 dark:text-gray-500">{% trans "Email" %}</dt><dd class="text-gray-700 dark:text-gray-200">{{ member.email }}</dd></div>
+                {% endif %}
+                {% if member.phone %}
+                <div><dt class="text-xs text-gray-400 dark:text-gray-500">{% trans "Phone" %}</dt><dd class="text-gray-700 dark:text-gray-200">{{ member.phone }}</dd></div>
+                {% endif %}
+                <div><dt class="text-xs text-gray-400 dark:text-gray-500">{% trans "Birth date" %}</dt><dd class="text-gray-700 dark:text-gray-200">{{ member.birth_date|date:"d/m/Y" }}</dd></div>
+                {% if member.address %}
+                <div><dt class="text-xs text-gray-400 dark:text-gray-500">{% trans "Address" %}</dt><dd class="text-gray-700 dark:text-gray-200">{{ member.address }}</dd></div>
+                {% endif %}
+            </dl>
+        </div>
+
+        <!-- Suspensions -->
+        {% if suspensions %}
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-card p-5 mt-4">
+            <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center gap-2">🚫 {% trans "Sanctions" %}</h3>
+            <div class="space-y-2">
+                {% for s in suspensions %}
+                <div class="text-xs bg-amber-50 dark:bg-amber-900/20 rounded-xl p-3 border border-amber-200 dark:border-amber-800">
+                    <p class="font-medium text-amber-800 dark:text-amber-300">{{ s.duration_days }} {% trans "days" %} — {{ s.start_date }} → {{ s.end_date }}</p>
+                    <p class="text-gray-600 dark:text-gray-400 mt-1">{{ s.reason }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Borrowing history -->
+    <div class="lg:col-span-2 space-y-5">
+
+        <!-- Active borrowings -->
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-card p-5">
+            <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center gap-2">📖 {% trans "Active Borrowings" %}</h3>
+            {% if active_borrowings %}
+            <div class="space-y-2">
+                {% for b in active_borrowings %}
+                <div class="flex items-center justify-between p-3 rounded-xl bg-amber-50 dark:bg-gray-700/40">
+                    <div>
+                        <p class="text-sm font-medium text-gray-800 dark:text-gray-100">{{ b.book.title }}</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">{% trans "Due" %}: {{ b.due_date }}</p>
+                    </div>
+                    {% if b.is_overdue %}
+                    <span class="badge-overdue text-xs px-2.5 py-1 rounded-full font-medium">⚠️ {{ b.days_overdue }}d {% trans "late" %}</span>
+                    {% else %}
+                    <span class="text-xs px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300">📖 {% trans "Active" %}</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-sm text-gray-400 dark:text-gray-500 text-center py-4">{% trans "No active borrowings." %}</p>
+            {% endif %}
+        </div>
+
+        <!-- Return history -->
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-card p-5">
+            <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center gap-2">📥 {% trans "Return History" %}</h3>
+            {% if returned %}
+            <div class="space-y-2">
+                {% for b in returned %}
+                <div class="flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-gray-700/20">
+                    <div>
+                        <p class="text-sm text-gray-700 dark:text-gray-200">{{ b.book.title }}</p>
+                        <p class="text-xs text-gray-400">{% trans "Borrowed" %}: {{ b.borrow_date }} · {% trans "Returned" %}: {{ b.actual_return_date }}</p>
+                    </div>
+                    <span class="badge-available text-xs px-2.5 py-1 rounded-full font-medium">✅</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-sm text-gray-400 dark:text-gray-500 text-center py-4">{% trans "No return history." %}</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

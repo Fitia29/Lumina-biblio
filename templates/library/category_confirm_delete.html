@@ -1,0 +1,18 @@
+{% extends 'library/base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Delete Category" %} - Lumina{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl border border-red-200 dark:border-red-800 shadow-card p-6 text-center">
+        <div class="text-5xl mb-4">⚠️</div>
+        <h1 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">{% trans "Delete Category" %}</h1>
+        <p class="text-gray-600 dark:text-gray-300 mb-6">{% trans "Are you sure you want to delete" %} <strong>{{ category.name }}</strong>? {% trans "All books in this category will also be deleted." %}</p>
+        <div class="flex gap-3 justify-center">
+            <form method="post">{% csrf_token %}
+                <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-medium rounded-xl px-6 py-2.5">{% trans "Delete" %}</button>
+            </form>
+            <a href="{% url 'category_list' %}" class="px-6 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 transition">{% trans "Cancel" %}</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

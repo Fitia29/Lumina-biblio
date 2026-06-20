@@ -1,0 +1,68 @@
+{% extends 'library/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Invite a Member" %} - Lumina{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto">
+    <a href="{% url 'member_list' %}" class="text-amber-600 text-sm hover:underline mb-4 inline-block">← {% trans "Back" %}</a>
+
+    <div class="bg-white dark:bg-gray-800 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-card p-6">
+        <h1 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-1">{% trans "Invite a New Member" %}</h1>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">
+            {% trans "Share this Google Form link with the future member by WhatsApp, Messenger, Email or SMS. Once they submit it, their account is created automatically — no manual entry needed." %}
+        </p>
+
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">{% trans "Registration link" %}</label>
+        <div class="flex flex-col sm:flex-row gap-2 mb-6">
+            <input id="form-link" type="text" readonly value="{{ google_form_url }}"
+                   class="flex-1 rounded-xl border border-amber-200 dark:border-gray-600 px-4 py-2.5 text-sm bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-100">
+            <button onclick="copyLink()" class="px-4 py-2.5 rounded-xl border border-amber-200 dark:border-gray-600 text-sm text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-gray-700 transition whitespace-nowrap">
+                📋 {% trans "Copy link" %}
+            </button>
+            <a href="{{ google_form_url }}" target="_blank" rel="noopener"
+               class="btn-primary text-white text-sm font-medium rounded-xl px-4 py-2.5 shadow-sm text-center whitespace-nowrap">
+                🔗 {% trans "Open form" %}
+            </a>
+        </div>
+        <p id="copy-confirm" class="text-xs text-green-600 mb-6 hidden">{% trans "Link copied!" %}</p>
+
+        <div class="border-t border-amber-50 dark:border-gray-700 pt-5">
+            <h2 class="text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">{% trans "Automatic import" %}</h2>
+            {% if sheet_configured %}
+            <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">
+                {% trans "The Google Sheet linked to the form is configured. New submissions are imported automatically (or click below to import right now)." %}
+            </p>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="import_now">
+                <button type="submit" class="px-4 py-2.5 rounded-xl border border-amber-200 dark:border-gray-600 text-sm text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-gray-700 transition">
+                    🔄 {% trans "Import now" %}
+                </button>
+            </form>
+            {% else %}
+            <p class="text-xs text-amber-600 dark:text-amber-400 mb-3">
+                {% trans "No Google Sheet CSV link configured yet. Set GOOGLE_SHEET_CSV_URL in your environment to enable automatic import (see settings.py for instructions)." %}
+            </p>
+            {% endif %}
+
+            <div class="flex flex-wrap gap-4 text-xs text-gray-500 dark:text-gray-400 mt-4">
+                <span>📋 {{ form_count }} {% trans "registrations via Google Form" %}</span>
+                {% if last_form_registration %}<span>🕒 {% trans "Last registration:" %} {{ last_form_registration|date:"d/m/Y H:i" }}</span>{% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function copyLink() {
+    const input = document.getElementById('form-link');
+    input.select();
+    navigator.clipboard.writeText(input.value).then(function () {
+        const confirm = document.getElementById('copy-confirm');
+        confirm.classList.remove('hidden');
+        setTimeout(function () { confirm.classList.add('hidden'); }, 2000);
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'library/base.html' %}
+{% load i18n %}
+{% block title %}{{ title }} - Lumina{% endblock %}
+{% block content %}
+<div class="max-w-lg mx-auto">
+    <a href="{% url 'book_list' %}" class="text-amber-600 text-sm hover:underline mb-4 inline-block">← {% trans "Back" %}</a>
+    <div class="bg-white dark:bg-gray-800 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-card p-6">
+        <h1 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-5">{{ title }}</h1>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">{{ field.label }}{% if field.field.required %} <span class="text-amber-500">*</span>{% endif %}</label>
+                {{ field }}
+                {% if field.errors %}{% for e in field.errors %}<p class="text-xs text-red-500 mt-1">{{ e }}</p>{% endfor %}{% endif %}
+            </div>
+            {% endfor %}
+            <div class="flex gap-3 mt-5">
+                <button type="submit" class="btn-primary text-white font-medium rounded-xl px-6 py-2.5 shadow-sm">{% trans "Save" %}</button>
+                <a href="{% url 'book_list' %}" class="px-6 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 transition">{% trans "Cancel" %}</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,463 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-20 06:22+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: mg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: library/forms.py:31
+msgid "e.g. Fiction"
+msgstr "oh. Tantara"
+
+#: library/forms.py:44
+msgid "Book title"
+msgstr "Lohatenin'ny boky"
+
+#: library/forms.py:48
+msgid "Author name"
+msgstr "Anaran'ny mpanoratra"
+
+#: library/forms.py:66
+msgid "Member name"
+msgstr "Anaran'ny mpikambana"
+
+#: library/models.py:8
+msgid "name"
+msgstr "anarana"
+
+#: library/models.py:13
+msgid "image"
+msgstr "sary"
+
+#: library/models.py:21 library/models.py:39
+msgid "category"
+msgstr "sokajy"
+
+#: library/models.py:22
+msgid "categories"
+msgstr "sokajy"
+
+#: library/models.py:32
+msgid "title"
+msgstr "lohateny"
+
+#: library/models.py:33
+msgid "author"
+msgstr "mpanoratra"
+
+#: library/models.py:34
+msgid "quantity"
+msgstr "isa"
+
+#: library/models.py:44
+msgid "cover image"
+msgstr "sary fonony"
+
+#: library/models.py:52 library/models.py:67
+msgid "book"
+msgstr "boky"
+
+#: library/models.py:53
+msgid "books"
+msgstr "boky"
+
+#: library/models.py:62
+msgid "member name"
+msgstr "anaran'ny mpikambana"
+
+#: library/models.py:69
+msgid "borrow date"
+msgstr "daty fisamborana"
+
+#: library/models.py:70
+msgid "return date"
+msgstr "daty famerenana"
+
+#: library/models.py:74
+msgid "borrowing"
+msgstr "fisamborana"
+
+#: library/models.py:75
+msgid "borrowings"
+msgstr "fisamborana"
+
+#: library/views.py:118
+msgid "Category created successfully."
+msgstr "Voaforona soa aman-tsara ny sokajy."
+
+#: library/views.py:124 templates/library/category_list.html:14
+#: templates/library/dashboard.html:86
+msgid "Add Category"
+msgstr "Hampiditra sokajy"
+
+#: library/views.py:135
+msgid "Category updated successfully."
+msgstr "Voaova soa aman-tsara ny sokajy."
+
+#: library/views.py:141
+msgid "Edit Category"
+msgstr "Hanova sokajy"
+
+#: library/views.py:150
+msgid "Category deleted successfully."
+msgstr "Voafafa soa aman-tsara ny sokajy."
+
+#: library/views.py:172
+msgid "Book added successfully."
+msgstr "Voampiditra soa aman-tsara ny boky."
+
+#: library/views.py:178 templates/library/book_list.html:14
+#: templates/library/dashboard.html:82
+msgid "Add Book"
+msgstr "Hampiditra boky"
+
+#: library/views.py:189
+msgid "Book updated successfully."
+msgstr "Voaova soa aman-tsara ny boky."
+
+#: library/views.py:195
+msgid "Edit Book"
+msgstr "Hanova boky"
+
+#: library/views.py:204
+msgid "Book deleted successfully."
+msgstr "Voafafa soa aman-tsara ny boky."
+
+#: library/views.py:224
+msgid "Borrowing recorded successfully."
+msgstr "Voarakitra soa aman-tsara ny fisamborana."
+
+#: library/views.py:230 templates/library/borrowing_list.html:14
+#: templates/library/dashboard.html:90
+msgid "New Borrowing"
+msgstr "Fisamborana vaovao"
+
+#: templates/library/base.html:8 templates/library/book_confirm_delete.html:4
+#: templates/library/book_form.html:4 templates/library/book_list.html:4
+#: templates/library/borrowing_form.html:4
+#: templates/library/borrowing_list.html:4
+#: templates/library/category_confirm_delete.html:4
+#: templates/library/category_form.html:4
+#: templates/library/category_list.html:4 templates/library/dashboard.html:4
+#: templates/library/login.html:4
+msgid "Lumina Library"
+msgstr "Lumina Library"
+
+#: templates/library/base.html:68
+msgid "Library Management"
+msgstr "Fitantanana tranomboky"
+
+#: templates/library/base.html:73 templates/library/base.html:158
+#: templates/library/login.html:22
+msgid "Toggle dark mode"
+msgstr "Hamadika ny lokony maizina"
+
+#: templates/library/base.html:91 templates/library/base.html:167
+#: templates/library/dashboard.html:4 templates/library/dashboard.html:8
+msgid "Dashboard"
+msgstr "Tabilao fitantanana"
+
+#: templates/library/base.html:96 templates/library/base.html:168
+#: templates/library/book_list.html:4 templates/library/book_list.html:9
+#: templates/library/category_list.html:24 templates/library/dashboard.html:118
+msgid "Books"
+msgstr "Boky"
+
+#: templates/library/base.html:101 templates/library/base.html:169
+#: templates/library/category_list.html:4
+#: templates/library/category_list.html:9
+msgid "Categories"
+msgstr "Sokajy"
+
+#: templates/library/base.html:106 templates/library/base.html:170
+#: templates/library/borrowing_list.html:4
+#: templates/library/borrowing_list.html:9
+msgid "Borrowing"
+msgstr "Fisamborana"
+
+#: templates/library/base.html:112
+msgid "Language"
+msgstr "Fiteny"
+
+#: templates/library/base.html:137
+msgid "Librarian"
+msgstr "Mpiandraikitra tranomboky"
+
+#: templates/library/base.html:144 templates/library/base.html:173
+msgid "Log out"
+msgstr "Hiala"
+
+#: templates/library/book_confirm_delete.html:4
+msgid "Delete Book"
+msgstr "Hamafa boky"
+
+#: templates/library/book_confirm_delete.html:8
+msgid "Delete book?"
+msgstr "Hamafa ity boky ity?"
+
+#: templates/library/book_confirm_delete.html:10
+#, python-format
+msgid ""
+"\n"
+"        Are you sure you want to delete \"%(title)s\"? This action cannot be "
+"undone.\n"
+"        "
+msgstr ""
+
+#: templates/library/book_confirm_delete.html:20
+#: templates/library/category_confirm_delete.html:21
+msgid "Yes, delete"
+msgstr "Eny, mamafa"
+
+#: templates/library/book_confirm_delete.html:24
+#: templates/library/book_form.html:90 templates/library/borrowing_form.html:70
+#: templates/library/category_confirm_delete.html:25
+#: templates/library/category_form.html:53
+msgid "Cancel"
+msgstr "Aoka"
+
+#: templates/library/book_form.html:13
+msgid "You don't have any categories yet."
+msgstr "Mbola tsy manana sokajy ianao."
+
+#: templates/library/book_form.html:14
+msgid "Create one first"
+msgstr "Mamorona iray aloha"
+
+#: templates/library/book_form.html:28 templates/library/book_list.html:23
+msgid "Title"
+msgstr "Lohateny"
+
+#: templates/library/book_form.html:38 templates/library/book_list.html:24
+msgid "Author"
+msgstr "Mpanoratra"
+
+#: templates/library/book_form.html:49 templates/library/book_list.html:26
+msgid "Quantity"
+msgstr "Isa"
+
+#: templates/library/book_form.html:58 templates/library/book_list.html:25
+msgid "Category"
+msgstr "Sokajy"
+
+#: templates/library/book_form.html:69
+msgid "Cover Image"
+msgstr "Sary fonony"
+
+#: templates/library/book_form.html:69 templates/library/category_form.html:32
+msgid "optional"
+msgstr "tsy voatery"
+
+#: templates/library/book_form.html:86 templates/library/borrowing_form.html:66
+#: templates/library/category_form.html:49
+msgid "Save"
+msgstr "Tehirizina"
+
+#: templates/library/book_list.html:10
+msgid "Manage your book collection."
+msgstr "Tantanao ny boky rehetra ato amin'ny tranomboky."
+
+#: templates/library/book_list.html:22
+msgid "Cover"
+msgstr "Fonony"
+
+#: templates/library/book_list.html:27 templates/library/category_list.html:25
+msgid "Actions"
+msgstr "Asa"
+
+#: templates/library/book_list.html:53 templates/library/category_list.html:45
+msgid "Edit"
+msgstr "Hanova"
+
+#: templates/library/book_list.html:55 templates/library/category_list.html:47
+msgid "Delete"
+msgstr "Hamafa"
+
+#: templates/library/book_list.html:61
+msgid "No books yet. Add your first one above."
+msgstr "Mbola tsy misy boky. Ampidiro ny voalohany etsy ambony."
+
+#: templates/library/borrowing_form.html:13
+msgid "You don't have any books yet."
+msgstr "Mbola tsy manana boky ianao."
+
+#: templates/library/borrowing_form.html:14
+msgid "Add one first"
+msgstr "Ampidiro iray aloha"
+
+#: templates/library/borrowing_form.html:24
+msgid "Member Name"
+msgstr "Anaran'ny mpikambana"
+
+#: templates/library/borrowing_form.html:34
+#: templates/library/borrowing_list.html:23
+msgid "Book"
+msgstr "Boky"
+
+#: templates/library/borrowing_form.html:45
+#: templates/library/borrowing_list.html:24
+msgid "Borrow Date"
+msgstr "Daty fisamborana"
+
+#: templates/library/borrowing_form.html:54
+#: templates/library/borrowing_list.html:25
+msgid "Return Date"
+msgstr "Daty famerenana"
+
+#: templates/library/borrowing_list.html:10
+msgid "Track who has borrowed which book."
+msgstr "Araho hoe iza no nisambotra boky inona."
+
+#: templates/library/borrowing_list.html:22
+msgid "Member"
+msgstr "Mpikambana"
+
+#: templates/library/borrowing_list.html:39
+msgid "No borrowings recorded yet. Add your first one above."
+msgstr "Mbola tsy misy fisamborana voarakitra. Ampidiro ny voalohany etsy ambony."
+"Mbola tsy misy fisamborana voarakitra. Ampidiro ny voalohany etsy ambony."
+
+#: templates/library/category_confirm_delete.html:4
+msgid "Delete Category"
+msgstr "Hamafa sokajy"
+
+#: templates/library/category_confirm_delete.html:8
+msgid "Delete category?"
+msgstr "Hamafa ity sokajy ity?"
+
+#: templates/library/category_confirm_delete.html:10
+#, python-format
+msgid ""
+"\n"
+"        Are you sure you want to delete \"%(name)s\"?\n"
+"        This will also delete every book in this category. This action "
+"cannot be undone.\n"
+"        "
+msgstr ""
+
+#: templates/library/category_form.html:22
+msgid "Category Name"
+msgstr "Anaran'ny sokajy"
+
+#: templates/library/category_form.html:32
+#: templates/library/category_list.html:22
+msgid "Image"
+msgstr "Sary"
+
+#: templates/library/category_list.html:10
+msgid "Organize your books into categories."
+msgstr "Alamino ho sokajy maro ny bokinao."
+
+#: templates/library/category_list.html:23
+msgid "Name"
+msgstr "Anarana"
+
+#: templates/library/category_list.html:53
+msgid "No categories yet. Add your first one above."
+msgstr "Mbola tsy misy sokajy. Ampidiro ny voalohany etsy ambony."
+
+#: templates/library/dashboard.html:9
+msgid "A quick overview of your library."
+msgstr "Topi-maso faingana momba ny tranombokinao."
+
+#: templates/library/dashboard.html:20
+msgid "Total Books"
+msgstr "Boky maharitra"
+
+#: templates/library/dashboard.html:30
+msgid "Total Categories"
+msgstr "Sokajy maharitra"
+
+#: templates/library/dashboard.html:40
+msgid "Total Borrowings"
+msgstr "Fisamborana maharitra"
+
+#: templates/library/dashboard.html:51
+#| msgid "Category"
+msgid "Books per Category"
+msgstr "Boky isaky ny sokajy"
+
+#: templates/library/dashboard.html:52
+msgid "How your collection is distributed."
+msgstr "Ny fizarazaran'ny bokinao."
+
+#: templates/library/dashboard.html:57
+msgid "Borrowings - Last 7 Days"
+msgstr "Fisamborana - 7 andro lasa"
+
+#: templates/library/dashboard.html:58
+msgid "Daily borrowing activity."
+msgstr "Ny fisamborana isan'andro."
+
+#: templates/library/dashboard.html:63
+msgid "Top 5 Most Borrowed Books"
+msgstr "Boky 5 indrindra nisamborana"
+
+#: templates/library/dashboard.html:64
+msgid "Your library's most popular titles."
+msgstr "Ireo boky malaza indrindra ao amin'ny tranombokinao."
+
+#: templates/library/dashboard.html:67
+msgid ""
+"No borrowings recorded yet, so there is no \"top books\" data to show."
+msgstr ""
+"Mbola tsy misy fisamborana voarakitra, ka tsy misy angon-drakitra "
+"holazaina."
+
+#: templates/library/dashboard.html:78
+msgid "Quick actions"
+msgstr "Asa faingana"
+
+#: templates/library/dashboard.html:139
+#| msgid "Borrowing"
+msgid "Borrowings"
+msgstr "Fisamborana"
+
+#: templates/library/dashboard.html:164
+msgid "Times Borrowed"
+msgstr "Isan'ny fisamborana"
+
+#: templates/library/login.html:4
+msgid "Login"
+msgstr "Hiditra"
+
+#: templates/library/login.html:46
+msgid "Welcome back"
+msgstr "Tongasoa indray"
+
+#: templates/library/login.html:47
+msgid "Sign in to manage your library."
+msgstr "Midira mba hitantana ny tranombokinao."
+
+#: templates/library/login.html:52
+msgid "Your username and password didn't match. Please try again."
+msgstr "Tsy mifanaraka ny anaranao mpampiasa sy ny tenimiafina. Andramo indray azafady."
+"Tsy mifanaraka ny anaranao mpampiasa sy ny tenimiafina. Andramo indray "
+"azafady."
+
+#: templates/library/login.html:61 templates/library/login.html:100
+msgid "Username"
+msgstr "Anarana mpampiasa"
+
+#: templates/library/login.html:70 templates/library/login.html:103
+msgid "Password"
+msgstr "Tenimiafina"
+
+#: templates/library/login.html:79
+msgid "Log in"
+msgstr "Hiditra"
+
+#: templates/library/login.html:97
+msgid "Demo credentials (for testing)"
+msgstr "Mariky fidirana fitsapana"

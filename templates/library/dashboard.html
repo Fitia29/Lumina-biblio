@@ -1,0 +1,102 @@
+{% extends 'library/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Dashboard" %} - Lumina{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100">{% trans "Dashboard" %}</h1>
+    <p class="text-sm text-gray-500 dark:text-gray-400">{% trans "Welcome back! Here's what's happening." %}</p>
+</div>
+
+<!-- Stat cards -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="card bg-white dark:bg-gray-800 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-card p-5">
+        <div class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center text-2xl mb-3">📚</div>
+        <p class="text-3xl font-bold text-gray-800 dark:text-gray-100">{{ total_books }}</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{% trans "Books" %}</p>
+    </div>
+    <div class="card bg-white dark:bg-gray-800 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-card p-5">
+        <div class="w-11 h-11 rounded-2xl bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-2xl mb-3">🏷️</div>
+        <p class="text-3xl font-bold text-gray-800 dark:text-gray-100">{{ total_categories }}</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{% trans "Categories" %}</p>
+    </div>
+    <div class="card bg-white dark:bg-gray-800 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-card p-5">
+        <div class="w-11 h-11 rounded-2xl bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center text-2xl mb-3">👥</div>
+        <p class="text-3xl font-bold text-gray-800 dark:text-gray-100">{{ total_members }}</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{% trans "Members" %}</p>
+    </div>
+    <div class="card bg-white dark:bg-gray-800 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-card p-5">
+        <div class="w-11 h-11 rounded-2xl bg-rose-100 dark:bg-rose-900/30 flex items-center justify-center text-2xl mb-3">🔄</div>
+        <p class="text-3xl font-bold text-gray-800 dark:text-gray-100">{{ total_borrowings }}</p>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{% trans "Borrowings" %}</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <!-- Action History -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-card p-5">
+        <h2 class="font-bold text-gray-800 dark:text-gray-100 mb-4 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center text-sm">📋</span>
+            {% trans "Recent Activity" %}
+        </h2>
+        <div class="space-y-2 max-h-80 overflow-y-auto">
+            {% for log in recent_actions %}
+            <div class="flex items-start gap-3 py-2 border-b border-gray-50 dark:border-gray-700/50 last:border-0">
+                <span class="text-lg flex-shrink-0">
+                    {% if log.action_type == 'book_added' %}📗
+                    {% elif log.action_type == 'book_edited' %}✏️
+                    {% elif log.action_type == 'book_deleted' %}🗑️
+                    {% elif log.action_type == 'borrow_created' %}📤
+                    {% elif log.action_type == 'return_done' %}📥
+                    {% elif log.action_type == 'member_added' %}👤
+                    {% else %}📌{% endif %}
+                </span>
+                <div class="min-w-0">
+                    <p class="text-sm text-gray-700 dark:text-gray-200 truncate">{{ log.description }}</p>
+                    <p class="text-xs text-gray-400 dark:text-gray-500">{{ log.created_at|timesince }} {% trans "ago" %}</p>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-sm text-gray-400 dark:text-gray-500 text-center py-6">{% trans "No activity yet." %}</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Top borrowed books -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-card p-5">
+        <h2 class="font-bold text-gray-800 dark:text-gray-100 mb-4 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-sm">🏆</span>
+            {% trans "Most Borrowed Books" %}
+        </h2>
+        <div class="space-y-3">
+            {% for book in top_books %}
+            <div class="flex items-center gap-3">
+                <span class="w-6 text-center text-xs font-bold text-amber-500">{{ forloop.counter }}</span>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-medium text-gray-800 dark:text-gray-100 truncate">{{ book.title }}</p>
+                    <div class="mt-1 bg-amber-100 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
+                        <div class="btn-primary h-1.5 rounded-full" style="width: {{ book.times_borrowed|floatformat:0 }}0%; max-width:100%"></div>
+                    </div>
+                </div>
+                <span class="text-xs font-bold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 px-2 py-0.5 rounded-full">{{ book.times_borrowed }}×</span>
+            </div>
+            {% empty %}
+            <p class="text-sm text-gray-400 dark:text-gray-500 text-center py-6">{% trans "No borrowings recorded yet." %}</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Quick actions -->
+<div class="mt-6 bg-white dark:bg-gray-800 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-card p-5">
+    <h2 class="font-bold text-gray-800 dark:text-gray-100 mb-4">{% trans "Quick actions" %}</h2>
+    <div class="flex flex-wrap gap-3">
+        <a href="{% url 'book_create' %}" class="btn-primary text-white text-sm font-medium rounded-xl px-4 py-2.5 shadow-sm">+ {% trans "Add Book" %}</a>
+        <a href="{% url 'category_create' %}" class="bg-white dark:bg-gray-700 border border-amber-200 dark:border-gray-600 text-gray-700 dark:text-gray-200 text-sm font-medium rounded-xl px-4 py-2.5 hover:bg-amber-50 transition">+ {% trans "Add Category" %}</a>
+        <a href="{% url 'borrowing_create' %}" class="bg-white dark:bg-gray-700 border border-amber-200 dark:border-gray-600 text-gray-700 dark:text-gray-200 text-sm font-medium rounded-xl px-4 py-2.5 hover:bg-amber-50 transition">+ {% trans "New Borrowing" %}</a>
+        <a href="{% url 'member_register' %}" class="bg-white dark:bg-gray-700 border border-amber-200 dark:border-gray-600 text-gray-700 dark:text-gray-200 text-sm font-medium rounded-xl px-4 py-2.5 hover:bg-amber-50 transition">+ {% trans "Register Member" %}</a>
+    </div>
+</div>
+{% endblock %}

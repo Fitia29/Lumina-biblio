@@ -1,0 +1,110 @@
+{% extends 'library/base.html' %}
+{% load i18n %}
+
+{% block title %}{{ title }} - Lumina{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <a href="{% url 'borrowing_list' %}" class="text-amber-600 text-sm hover:underline mb-4 inline-block">← {% trans "Back" %}</a>
+    <div class="bg-white dark:bg-gray-800 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-card p-6">
+        <h1 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-1">{{ title }}</h1>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">
+            {% trans "Loan duration: 14 days. Borrow date is set automatically to today." %}
+        </p>
+
+        {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}
+                <p class="text-xs text-red-500 mb-3">{{ error }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- Member -->
+            <div class="mb-5">
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                    {{ form.member.label }} <span class="text-amber-500">*</span>
+                </label>
+                {{ form.member }}
+                {% for error in form.member.errors %}
+                    <p class="text-xs text-red-500 mt-1">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <!-- Borrow date: shown but always locked to "today", never editable. -->
+            <div class="mb-5">
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">{% trans "Borrow date" %}</label>
+                <input type="text" value="{% now 'Y-m-d' %}" disabled
+                       class="w-full rounded-xl border border-amber-200 dark:border-gray-600 px-4 py-2.5 text-sm bg-gray-50 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed">
+            </div>
+
+            <!-- Books, grouped by category, with a live search filter -->
+            <div class="mb-2">
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1.5">
+                    {{ form.books.label }} <span class="text-amber-500">*</span>
+                </label>
+                <div class="relative mb-3">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
+                    <input type="search" id="book-search" placeholder="{% trans 'Search a book…' %}"
+                           class="search-bar w-full pl-9 pr-4 py-2.5 rounded-xl border border-amber-200 dark:border-gray-600 text-sm focus:outline-none focus:ring-2 focus:ring-amber-300 dark:bg-gray-800 dark:text-gray-100">
+                </div>
+                <p id="book-limit-msg" class="text-xs text-amber-600 mb-2 hidden">{% trans "You can select up to 3 books." %}</p>
+
+                <div id="book-checklist" class="max-h-80 overflow-y-auto rounded-xl border border-amber-100 dark:border-gray-700 divide-y divide-amber-50 dark:divide-gray-700">
+                    {% regroup form.books.field.queryset by category as category_list %}
+                    {% for group in category_list %}
+                        <div class="px-4 py-2 bg-amber-50/70 dark:bg-gray-900/40 text-xs font-semibold uppercase text-gray-500 dark:text-gray-400">
+                            {{ group.grouper.name }}
+                        </div>
+                        {% for book in group.list %}
+                            <label class="book-row flex items-center justify-between gap-3 px-4 py-2.5 cursor-pointer hover:bg-amber-50/40 dark:hover:bg-gray-700/40 transition" data-title="{{ book.title|lower }}">
+                                <span class="flex items-center gap-3 min-w-0">
+                                    <input type="checkbox" name="books" value="{{ book.pk }}" class="book-checkbox w-4 h-4 accent-amber-500">
+                                    <span class="truncate text-sm text-gray-700 dark:text-gray-200">{{ book.title }}</span>
+                                </span>
+                                <span class="text-xs text-gray-400 flex-shrink-0">
+                                    {% if book.quantity > 0 %}{{ book.quantity }} {% trans "available" %}{% else %}<span class="text-red-500">{% trans "out of stock" %}</span>{% endif %}
+                                </span>
+                            </label>
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+                {% for error in form.books.errors %}
+                    <p class="text-xs text-red-500 mt-1">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="flex gap-3 mt-6">
+                <button type="submit" class="btn-primary text-white font-medium rounded-xl px-6 py-2.5 shadow-sm">{% trans "Save" %}</button>
+                <a href="{% url 'borrowing_list' %}" class="px-6 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition">{% trans "Cancel" %}</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// Live filter: only show books whose title matches the search box.
+document.getElementById('book-search').addEventListener('input', function (e) {
+    const term = e.target.value.toLowerCase();
+    document.querySelectorAll('.book-row').forEach(function (row) {
+        row.style.display = row.dataset.title.includes(term) ? 'flex' : 'none';
+    });
+});
+
+// Enforce "max 3 books" directly in the UI, before the form is even submitted.
+const checkboxes = document.querySelectorAll('.book-checkbox');
+const limitMsg = document.getElementById('book-limit-msg');
+checkboxes.forEach(function (cb) {
+    cb.addEventListener('change', function () {
+        const checkedCount = document.querySelectorAll('.book-checkbox:checked').length;
+        if (checkedCount > 3) {
+            cb.checked = false;
+            limitMsg.classList.remove('hidden');
+        } else {
+            limitMsg.classList.add('hidden');
+        }
+    });
+});
+</script>
+{% endblock %}

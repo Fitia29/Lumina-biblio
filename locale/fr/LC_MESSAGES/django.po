@@ -1,0 +1,463 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-20 06:22+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: library/forms.py:31
+msgid "e.g. Fiction"
+msgstr "ex. Fiction"
+
+#: library/forms.py:44
+msgid "Book title"
+msgstr "Titre du livre"
+
+#: library/forms.py:48
+msgid "Author name"
+msgstr "Nom de l'auteur"
+
+#: library/forms.py:66
+msgid "Member name"
+msgstr "Nom du membre"
+
+#: library/models.py:8
+msgid "name"
+msgstr "nom"
+
+#: library/models.py:13
+msgid "image"
+msgstr "image"
+
+#: library/models.py:21 library/models.py:39
+msgid "category"
+msgstr "catégorie"
+
+#: library/models.py:22
+msgid "categories"
+msgstr "catégories"
+
+#: library/models.py:32
+msgid "title"
+msgstr "titre"
+
+#: library/models.py:33
+msgid "author"
+msgstr "auteur"
+
+#: library/models.py:34
+msgid "quantity"
+msgstr "quantité"
+
+#: library/models.py:44
+msgid "cover image"
+msgstr "image de couverture"
+
+#: library/models.py:52 library/models.py:67
+msgid "book"
+msgstr "livre"
+
+#: library/models.py:53
+msgid "books"
+msgstr "livres"
+
+#: library/models.py:62
+msgid "member name"
+msgstr "nom du membre"
+
+#: library/models.py:69
+msgid "borrow date"
+msgstr "date d'emprunt"
+
+#: library/models.py:70
+msgid "return date"
+msgstr "date de retour"
+
+#: library/models.py:74
+msgid "borrowing"
+msgstr "emprunt"
+
+#: library/models.py:75
+msgid "borrowings"
+msgstr "emprunts"
+
+#: library/views.py:118
+msgid "Category created successfully."
+msgstr "Catégorie créée avec succès."
+
+#: library/views.py:124 templates/library/category_list.html:14
+#: templates/library/dashboard.html:86
+msgid "Add Category"
+msgstr "Ajouter une catégorie"
+
+#: library/views.py:135
+msgid "Category updated successfully."
+msgstr "Catégorie mise à jour avec succès."
+
+#: library/views.py:141
+msgid "Edit Category"
+msgstr "Modifier la catégorie"
+
+#: library/views.py:150
+msgid "Category deleted successfully."
+msgstr "Catégorie supprimée avec succès."
+
+#: library/views.py:172
+msgid "Book added successfully."
+msgstr "Livre ajouté avec succès."
+
+#: library/views.py:178 templates/library/book_list.html:14
+#: templates/library/dashboard.html:82
+msgid "Add Book"
+msgstr "Ajouter un livre"
+
+#: library/views.py:189
+msgid "Book updated successfully."
+msgstr "Livre mis à jour avec succès."
+
+#: library/views.py:195
+msgid "Edit Book"
+msgstr "Modifier le livre"
+
+#: library/views.py:204
+msgid "Book deleted successfully."
+msgstr "Livre supprimé avec succès."
+
+#: library/views.py:224
+msgid "Borrowing recorded successfully."
+msgstr "Emprunt enregistré avec succès."
+
+#: library/views.py:230 templates/library/borrowing_list.html:14
+#: templates/library/dashboard.html:90
+msgid "New Borrowing"
+msgstr "Nouvel emprunt"
+
+#: templates/library/base.html:8 templates/library/book_confirm_delete.html:4
+#: templates/library/book_form.html:4 templates/library/book_list.html:4
+#: templates/library/borrowing_form.html:4
+#: templates/library/borrowing_list.html:4
+#: templates/library/category_confirm_delete.html:4
+#: templates/library/category_form.html:4
+#: templates/library/category_list.html:4 templates/library/dashboard.html:4
+#: templates/library/login.html:4
+msgid "Lumina Library"
+msgstr "Bibliothèque Lumina"
+
+#: templates/library/base.html:68
+msgid "Library Management"
+msgstr "Gestion de bibliothèque"
+
+#: templates/library/base.html:73 templates/library/base.html:158
+#: templates/library/login.html:22
+msgid "Toggle dark mode"
+msgstr "Activer/désactiver le mode sombre"
+
+#: templates/library/base.html:91 templates/library/base.html:167
+#: templates/library/dashboard.html:4 templates/library/dashboard.html:8
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+#: templates/library/base.html:96 templates/library/base.html:168
+#: templates/library/book_list.html:4 templates/library/book_list.html:9
+#: templates/library/category_list.html:24 templates/library/dashboard.html:118
+msgid "Books"
+msgstr "Livres"
+
+#: templates/library/base.html:101 templates/library/base.html:169
+#: templates/library/category_list.html:4
+#: templates/library/category_list.html:9
+msgid "Categories"
+msgstr "Catégories"
+
+#: templates/library/base.html:106 templates/library/base.html:170
+#: templates/library/borrowing_list.html:4
+#: templates/library/borrowing_list.html:9
+msgid "Borrowing"
+msgstr "Emprunts"
+
+#: templates/library/base.html:112
+msgid "Language"
+msgstr "Langue"
+
+#: templates/library/base.html:137
+msgid "Librarian"
+msgstr "Bibliothécaire"
+
+#: templates/library/base.html:144 templates/library/base.html:173
+msgid "Log out"
+msgstr "Se déconnecter"
+
+#: templates/library/book_confirm_delete.html:4
+msgid "Delete Book"
+msgstr "Supprimer le livre"
+
+#: templates/library/book_confirm_delete.html:8
+msgid "Delete book?"
+msgstr "Supprimer ce livre ?"
+
+#: templates/library/book_confirm_delete.html:10
+#, python-format
+msgid ""
+"\n"
+"        Are you sure you want to delete \"%(title)s\"? This action cannot be "
+"undone.\n"
+"        "
+msgstr ""
+
+#: templates/library/book_confirm_delete.html:20
+#: templates/library/category_confirm_delete.html:21
+msgid "Yes, delete"
+msgstr "Oui, supprimer"
+
+#: templates/library/book_confirm_delete.html:24
+#: templates/library/book_form.html:90 templates/library/borrowing_form.html:70
+#: templates/library/category_confirm_delete.html:25
+#: templates/library/category_form.html:53
+msgid "Cancel"
+msgstr "Annuler"
+
+#: templates/library/book_form.html:13
+msgid "You don't have any categories yet."
+msgstr "Vous n'avez pas encore de catégorie."
+
+#: templates/library/book_form.html:14
+msgid "Create one first"
+msgstr "Créez-en une d'abord"
+
+#: templates/library/book_form.html:28 templates/library/book_list.html:23
+msgid "Title"
+msgstr "Titre"
+
+#: templates/library/book_form.html:38 templates/library/book_list.html:24
+msgid "Author"
+msgstr "Auteur"
+
+#: templates/library/book_form.html:49 templates/library/book_list.html:26
+msgid "Quantity"
+msgstr "Quantité"
+
+#: templates/library/book_form.html:58 templates/library/book_list.html:25
+msgid "Category"
+msgstr "Catégorie"
+
+#: templates/library/book_form.html:69
+msgid "Cover Image"
+msgstr "Image de couverture"
+
+#: templates/library/book_form.html:69 templates/library/category_form.html:32
+msgid "optional"
+msgstr "optionnel"
+
+#: templates/library/book_form.html:86 templates/library/borrowing_form.html:66
+#: templates/library/category_form.html:49
+msgid "Save"
+msgstr "Enregistrer"
+
+#: templates/library/book_list.html:10
+msgid "Manage your book collection."
+msgstr "Gérez votre collection de livres."
+
+#: templates/library/book_list.html:22
+msgid "Cover"
+msgstr "Couverture"
+
+#: templates/library/book_list.html:27 templates/library/category_list.html:25
+msgid "Actions"
+msgstr "Actions"
+
+#: templates/library/book_list.html:53 templates/library/category_list.html:45
+msgid "Edit"
+msgstr "Modifier"
+
+#: templates/library/book_list.html:55 templates/library/category_list.html:47
+msgid "Delete"
+msgstr "Supprimer"
+
+#: templates/library/book_list.html:61
+msgid "No books yet. Add your first one above."
+msgstr "Aucun livre pour le moment. Ajoutez-en un ci-dessus."
+
+#: templates/library/borrowing_form.html:13
+msgid "You don't have any books yet."
+msgstr "Vous n'avez pas encore de livre."
+
+#: templates/library/borrowing_form.html:14
+msgid "Add one first"
+msgstr "Ajoutez-en un d'abord"
+
+#: templates/library/borrowing_form.html:24
+msgid "Member Name"
+msgstr "Nom du membre"
+
+#: templates/library/borrowing_form.html:34
+#: templates/library/borrowing_list.html:23
+msgid "Book"
+msgstr "Livre"
+
+#: templates/library/borrowing_form.html:45
+#: templates/library/borrowing_list.html:24
+msgid "Borrow Date"
+msgstr "Date d'emprunt"
+
+#: templates/library/borrowing_form.html:54
+#: templates/library/borrowing_list.html:25
+msgid "Return Date"
+msgstr "Date de retour"
+
+#: templates/library/borrowing_list.html:10
+msgid "Track who has borrowed which book."
+msgstr "Suivez qui a emprunté quel livre."
+
+#: templates/library/borrowing_list.html:22
+msgid "Member"
+msgstr "Membre"
+
+#: templates/library/borrowing_list.html:39
+msgid "No borrowings recorded yet. Add your first one above."
+msgstr "Aucun emprunt enregistré pour le moment. Ajoutez-en un ci-dessus."
+
+#: templates/library/category_confirm_delete.html:4
+msgid "Delete Category"
+msgstr "Supprimer la catégorie"
+
+#: templates/library/category_confirm_delete.html:8
+msgid "Delete category?"
+msgstr "Supprimer cette catégorie ?"
+
+#: templates/library/category_confirm_delete.html:10
+#, python-format
+msgid ""
+"\n"
+"        Are you sure you want to delete \"%(name)s\"?\n"
+"        This will also delete every book in this category. This action "
+"cannot be undone.\n"
+"        "
+msgstr ""
+
+#: templates/library/category_form.html:22
+msgid "Category Name"
+msgstr "Nom de la catégorie"
+
+#: templates/library/category_form.html:32
+#: templates/library/category_list.html:22
+msgid "Image"
+msgstr "Image"
+
+#: templates/library/category_list.html:10
+msgid "Organize your books into categories."
+msgstr "Organisez vos livres en catégories."
+
+#: templates/library/category_list.html:23
+msgid "Name"
+msgstr "Nom"
+
+#: templates/library/category_list.html:53
+msgid "No categories yet. Add your first one above."
+msgstr "Aucune catégorie pour le moment. Ajoutez-en une ci-dessus."
+
+#: templates/library/dashboard.html:9
+msgid "A quick overview of your library."
+msgstr "Un aperçu rapide de votre bibliothèque."
+
+#: templates/library/dashboard.html:20
+msgid "Total Books"
+msgstr "Total des livres"
+
+#: templates/library/dashboard.html:30
+msgid "Total Categories"
+msgstr "Total des catégories"
+
+#: templates/library/dashboard.html:40
+msgid "Total Borrowings"
+msgstr "Total des emprunts"
+
+#: templates/library/dashboard.html:51
+#| msgid "Category"
+msgid "Books per Category"
+msgstr "Livres par catégorie"
+
+#: templates/library/dashboard.html:52
+msgid "How your collection is distributed."
+msgstr "Comment votre collection est répartie."
+
+#: templates/library/dashboard.html:57
+msgid "Borrowings - Last 7 Days"
+msgstr "Emprunts - 7 derniers jours"
+
+#: templates/library/dashboard.html:58
+msgid "Daily borrowing activity."
+msgstr "Activité d'emprunt quotidienne."
+
+#: templates/library/dashboard.html:63
+msgid "Top 5 Most Borrowed Books"
+msgstr "Top 5 des livres les plus empruntés"
+
+#: templates/library/dashboard.html:64
+msgid "Your library's most popular titles."
+msgstr "Les titres les plus populaires de votre bibliothèque."
+
+#: templates/library/dashboard.html:67
+msgid ""
+"No borrowings recorded yet, so there is no \"top books\" data to show."
+msgstr ""
+"Aucun emprunt enregistré pour le moment, il n'y a donc pas encore de "
+"classement à afficher."
+
+#: templates/library/dashboard.html:78
+msgid "Quick actions"
+msgstr "Actions rapides"
+
+#: templates/library/dashboard.html:139
+#| msgid "Borrowing"
+msgid "Borrowings"
+msgstr "Emprunts"
+
+#: templates/library/dashboard.html:164
+msgid "Times Borrowed"
+msgstr "Nombre d'emprunts"
+
+#: templates/library/login.html:4
+msgid "Login"
+msgstr "Connexion"
+
+#: templates/library/login.html:46
+msgid "Welcome back"
+msgstr "Bon retour"
+
+#: templates/library/login.html:47
+msgid "Sign in to manage your library."
+msgstr "Connectez-vous pour gérer votre bibliothèque."
+
+#: templates/library/login.html:52
+msgid "Your username and password didn't match. Please try again."
+msgstr "Le nom d'utilisateur et le mot de passe ne correspondent pas. Veuillez réessayer."
+"Le nom d'utilisateur et le mot de passe ne correspondent pas. Veuillez "
+"réessayer."
+
+#: templates/library/login.html:61 templates/library/login.html:100
+msgid "Username"
+msgstr "Nom d'utilisateur"
+
+#: templates/library/login.html:70 templates/library/login.html:103
+msgid "Password"
+msgstr "Mot de passe"
+
+#: templates/library/login.html:79
+msgid "Log in"
+msgstr "Se connecter"
+
+#: templates/library/login.html:97
+msgid "Demo credentials (for testing)"
+msgstr "Identifiants de démonstration (pour les tests)"

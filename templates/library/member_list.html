@@ -1,0 +1,81 @@
+{% extends 'library/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Members" %} - Lumina{% endblock %}
+
+{% block content %}
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+    <div>
+        <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100">{% trans "Members" %}</h1>
+        <p class="text-sm text-gray-500 dark:text-gray-400">{% trans "Manage library members." %}</p>
+    </div>
+    <div class="flex gap-2 self-start">
+        <a href="{% url 'member_invite' %}" class="text-sm font-medium rounded-xl px-4 py-2.5 border border-amber-200 dark:border-gray-600 text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-gray-700 transition">
+            ✉️ {% trans "Invite Member" %}
+        </a>
+        <a href="{% url 'member_register' %}" class="btn-primary text-white text-sm font-medium rounded-xl px-4 py-2.5 shadow-sm">
+            + {% trans "Register Member" %}
+        </a>
+    </div>
+</div>
+
+{% if form_count %}
+<div class="mb-6 text-xs text-gray-500 dark:text-gray-400 flex flex-wrap gap-4">
+    <span>📋 {{ form_count }} {% trans "registrations via Google Form" %}</span>
+    {% if last_form_registration %}<span>🕒 {% trans "Last registration:" %} {{ last_form_registration|date:"d/m/Y H:i" }}</span>{% endif %}
+</div>
+{% endif %}
+
+<form method="get" class="mb-6">
+    <div class="relative max-w-sm">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
+        <input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Name or email…' %}"
+               class="search-bar w-full pl-9 pr-4 py-2.5 rounded-xl border border-amber-200 dark:border-gray-600 text-sm focus:outline-none focus:ring-2 focus:ring-amber-300 dark:bg-gray-800 dark:text-gray-100">
+    </div>
+</form>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    {% for member in members %}
+    {% with suspension=member.active_suspension active=member.active_borrowings.count %}
+    <div class="card bg-white dark:bg-gray-800 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-card p-5">
+        <div class="flex items-center gap-3 mb-3">
+            <div class="w-11 h-11 rounded-2xl btn-primary text-white flex items-center justify-center font-bold text-lg flex-shrink-0">
+                {{ member.first_name|slice:":1"|upper }}
+            </div>
+            <div class="min-w-0">
+                <a href="{% url 'member_detail' member.pk %}" class="font-semibold text-gray-800 dark:text-gray-100 hover:text-amber-600 transition truncate block">
+                    {{ member.full_name }}
+                </a>
+                {% if member.email %}
+                <p class="text-xs text-gray-400 dark:text-gray-500 truncate">{{ member.email }}</p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs px-2.5 py-1 rounded-full {% if active > 0 %}bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300{% else %}bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400{% endif %}">
+                📖 {{ active }} {% trans "active" %}
+            </span>
+            {% if suspension %}
+            <span class="badge-overdue text-xs px-2.5 py-1 rounded-full font-medium">🚫 {% trans "Suspended" %}</span>
+            {% endif %}
+        </div>
+        <div class="flex gap-2 mt-3 pt-3 border-t border-amber-50 dark:border-gray-700">
+            <a href="{% url 'member_detail' member.pk %}"
+               class="flex-1 text-center text-xs text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-gray-600 rounded-lg py-1.5 hover:bg-amber-50 dark:hover:bg-gray-700 transition">
+                {% trans "View" %}
+            </a>
+            <a href="{% url 'member_delete' member.pk %}"
+               class="text-center text-xs text-red-600 dark:text-red-400 border border-red-100 dark:border-gray-600 rounded-lg px-3 py-1.5 hover:bg-red-50 dark:hover:bg-red-900/20 transition">
+                {% trans "Delete" %}
+            </a>
+        </div>
+    </div>
+    {% endwith %}
+    {% empty %}
+    <div class="col-span-full text-center py-16 text-gray-400 dark:text-gray-500">
+        <div class="text-5xl mb-3">👥</div>
+        <p>{% trans "No members yet." %}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'library/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Confirm Return" %} - Lumina{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-card p-6 text-center">
+        <div class="text-5xl mb-4">📥</div>
+        <h1 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">{% trans "Confirm Return" %}</h1>
+        <p class="text-gray-600 dark:text-gray-300 mb-2">
+            <strong>{{ borrowing.member.full_name }}</strong> {% trans "is returning" %} <strong>{{ borrowing.book.title }}</strong>.
+        </p>
+        {% if borrowing.is_overdue %}
+        <div class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-3 mb-4 text-sm text-amber-700 dark:text-amber-300">
+            ⚠️ {% trans "This book is" %} <strong>{{ borrowing.days_overdue }} {% trans "days late" %}</strong>. {% trans "A suspension may be applied." %}
+        </div>
+        {% endif %}
+        <div class="flex gap-3 justify-center mt-4">
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn-primary text-white font-medium rounded-xl px-6 py-2.5 shadow-sm">{% trans "Confirm Return" %}</button>
+            </form>
+            <a href="{% url 'borrowing_list' %}" class="px-6 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 transition">{% trans "Cancel" %}</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

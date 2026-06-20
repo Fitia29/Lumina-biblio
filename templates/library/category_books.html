@@ -1,0 +1,48 @@
+{% extends 'library/base.html' %}
+{% load i18n %}
+
+{% block title %}{{ category.name }} - Lumina{% endblock %}
+
+{% block content %}
+<div class="flex items-center gap-3 mb-6">
+    <a href="{% url 'category_list' %}" class="text-amber-500 hover:text-amber-700 text-sm">← {% trans "Categories" %}</a>
+    <span class="text-gray-300 dark:text-gray-600">/</span>
+    <h1 class="text-xl font-bold text-gray-800 dark:text-gray-100">{{ category.name }}</h1>
+</div>
+
+<form method="get" class="mb-6">
+    <div class="relative max-w-sm">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
+        <input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search in this category…' %}"
+               class="search-bar w-full pl-9 pr-4 py-2.5 rounded-xl border border-amber-200 dark:border-gray-600 text-sm focus:outline-none focus:ring-2 focus:ring-amber-300 dark:bg-gray-800 dark:text-gray-100">
+    </div>
+</form>
+
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+    {% for book in books %}
+    <div class="card bg-white dark:bg-gray-800 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-card overflow-hidden">
+        {% if book.cover %}
+            <img src="{{ book.cover.url }}" alt="{{ book.title }}" class="w-full h-40 object-cover">
+        {% else %}
+            <div class="w-full h-40 bg-gradient-to-br from-amber-50 to-orange-100 dark:from-gray-700 dark:to-gray-600 flex items-center justify-center text-4xl">📚</div>
+        {% endif %}
+        <div class="p-3">
+            <p class="font-semibold text-sm text-gray-800 dark:text-gray-100 line-clamp-2 leading-snug">{{ book.title }}</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 truncate">{{ book.author }}</p>
+            <div class="mt-2">
+                {% if book.quantity > 0 %}
+                    <span class="badge-available text-xs px-2 py-0.5 rounded-full font-medium">{{ book.quantity }} {% trans "available" %}</span>
+                {% else %}
+                    <span class="badge-out text-xs px-2 py-0.5 rounded-full font-medium">{% trans "Out of stock" %}</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-span-full text-center py-16 text-gray-400">
+        <div class="text-5xl mb-3">📭</div>
+        <p>{% trans "No books in this category yet." %}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'library/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Borrowing History" %} - Lumina{% endblock %}
+
+{% block content %}
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+    <div>
+        <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100">{% trans "Borrowing History" %}</h1>
+        <p class="text-sm text-gray-500 dark:text-gray-400">{% trans "All borrowings, grouped by member." %}</p>
+    </div>
+    <a href="{% url 'borrowing_list' %}" class="text-amber-600 text-sm hover:underline">← {% trans "Back to borrowings" %}</a>
+</div>
+
+<form method="get" class="mb-6">
+    <div class="relative max-w-sm">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
+        <input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Member name…' %}"
+               class="search-bar w-full pl-9 pr-4 py-2.5 rounded-xl border border-amber-200 dark:border-gray-600 text-sm focus:outline-none focus:ring-2 focus:ring-amber-300 dark:bg-gray-800 dark:text-gray-100">
+    </div>
+</form>
+
+<div class="space-y-5">
+    {% for member in members %}
+    <div class="bg-white dark:bg-gray-800 rounded-2xl border border-amber-100 dark:border-gray-700 shadow-card overflow-hidden">
+        <div class="px-5 py-3 bg-amber-50/70 dark:bg-gray-900/40 flex items-center justify-between">
+            <a href="{% url 'member_detail' member.pk %}" class="font-semibold text-gray-800 dark:text-gray-100 hover:text-amber-600 transition">
+                {{ member.full_name }}
+            </a>
+            <span class="text-xs text-gray-500 dark:text-gray-400">{{ member.borrowings.count }} {% trans "borrowing(s)" %}</span>
+        </div>
+        <table class="w-full text-sm">
+            <thead class="text-left text-xs uppercase text-gray-500 dark:text-gray-400">
+                <tr>
+                    <th class="px-5 py-2">{% trans "Book" %}</th>
+                    <th class="px-5 py-2">{% trans "Borrowed" %}</th>
+                    <th class="px-5 py-2">{% trans "Due" %}</th>
+                    <th class="px-5 py-2">{% trans "Returned" %}</th>
+                    <th class="px-5 py-2">{% trans "Status" %}</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-amber-50 dark:divide-gray-700">
+                {% for b in member.borrowings.all %}
+                <tr>
+                    <td class="px-5 py-2.5 text-gray-700 dark:text-gray-200">{{ b.book.title }}</td>
+                    <td class="px-5 py-2.5 text-gray-500 dark:text-gray-400">{{ b.borrow_date }}</td>
+                    <td class="px-5 py-2.5 text-gray-500 dark:text-gray-400">{{ b.due_date }}</td>
+                    <td class="px-5 py-2.5 text-gray-500 dark:text-gray-400">{{ b.actual_return_date|default:"—" }}</td>
+                    <td class="px-5 py-2.5">
+                        {% if b.is_returned %}
+                            <span class="badge-available text-xs px-2.5 py-1 rounded-full font-medium">✅ {% trans "Returned" %}</span>
+                        {% elif b.is_overdue %}
+                            <span class="badge-overdue text-xs px-2.5 py-1 rounded-full font-medium">⚠️ {% trans "Overdue" %}</span>
+                        {% else %}
+                            <span class="text-xs px-2.5 py-1 rounded-full font-medium bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300">📖 {% trans "Active" %}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% empty %}
+    <div class="text-center py-16 text-gray-400 dark:text-gray-500">
+        <div class="text-5xl mb-3">🕒</div>
+        <p>{% trans "No borrowing history yet." %}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
